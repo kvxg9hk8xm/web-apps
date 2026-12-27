@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>化学タイピング — ブラインドタッチ練習</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-subtle: #f0f3f7;
+      --border: #d8dee6;
+      --border-strong: #b8c2cf;
+      --text: #1c2430;
+      --text-muted: #5a6575;
+      --text-light: #8a94a4;
+      --accent: #1d6b5e;
+      --accent-hover: #17554b;
+      --accent-soft: #e6f2ef;
+      --error: #c93b3b;
+      --error-soft: #fbeaea;
+      --warn: #b87314;
+      --warn-soft: #fdf4e4;
+      --ok: #25794a;
+      --ok-soft: #e9f6ee;
+
+      /* 指ごとの淡い配色（JIS標準運指） */
+      --f-lp: #f2e4ea; /* 左小指 */
+      --f-lr: #f7ead8; /* 左薬指 */
+      --f-lm: #f5f1d6; /* 左中指 */
+      --f-li: #dff0e5; /* 左人差し指 */
+      --f-ri: #dcecf7; /* 右人差し指 */
+      --f-rm: #e3e5f8; /* 右中指 */
+      --f-rr: #eee2f5; /* 右薬指 */
+      --f-rp: #f3e3e6; /* 右小指 */
+      --f-th: #e9edf2; /* 親指 */
+
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(28, 36, 48, 0.06), 0 4px 14px rgba(28, 36, 48, 0.04);
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+      --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .app {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 16px 32px;
+    }
+
+    /* ヘッダー */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.18rem;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    nav.tabs button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    nav.tabs button.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(28, 36, 48, 0.08);
+    }
+
+    /* 共通カード */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* セットアップ画面 */
+    .intro-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .intro-bar h2 {
+      font-size: 1rem;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .intro-bar .sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .course-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .course-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .course-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .course-step {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .course-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .course-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .settings-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .setting-item label {
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .setting-item select {
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 26px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-danger {
+      background: var(--surface);
+      color: var(--error);
+      border: 1px solid #e3b2b2;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover {
+      background: var(--error-soft);
+    }
+
+    .start-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shortcut-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    /* 練習画面 */
+    .practice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
+      font-family: var(--mono);
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .prompt-stage {
+      text-align: center;
+      padding: 18px 10px 14px;
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      outline: none;
+    }
+
+    .prompt-stage.error-flash {
+      background: var(--error-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    .prompt-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .prompt-display {
+      font-size: clamp(1.35rem, 3.2vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 0 0 6px;
+      word-break: break-word;
+    }
+
+    .prompt-kana {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+
+    .prompt-kana .k-done {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .prompt-kana .k-curr {
+      color: var(--text);
+      font-weight: 700;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .prompt-romaji {
+      font-family: var(--mono);
+      font-size: clamp(1.05rem, 2.4vw, 1.38rem);
+      letter-spacing: 0.08em;
+      min-height: 1.7em;
+      word-break: break-all;
+    }
+
+    .prompt-romaji.masked {
+      color: transparent;
+      user-select: none;
+      text-shadow: 0 0 0 transparent;
+    }
+
+    .r-done {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .r-curr {
+      color: var(--text);
+      font-weight: 700;
+      background: #e6f2ef;
+      border-bottom: 2px solid var(--accent);
+      padding: 0 1px;
+      border-radius: 3px;
+    }
+
+    .r-curr.is-error {
+      background: var(--error-soft);
+      border-bottom-color: var(--error);
+      color: var(--error);
+    }
+
+    .r-rest {
+      color: var(--text-light);
+    }
+
+    .chem-memo {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 4px 12px;
+      border-radius: 6px;
+      max-width: 680px;
+    }
+
+    .ime-warning {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--warn);
+      background: var(--warn-soft);
+      border: 1px solid #ecd4a1;
+      border-radius: 6px;
+      padding: 4px 12px;
+    }
+
+    .practice-controls-inline {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    /* 指ガイド + JISキーボード */
+    .guide-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .finger-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .finger-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 99px;
+      min-width: 220px;
+      text-align: center;
+    }
+
+    .hands-svg {
+      height: 52px;
+      width: auto;
+    }
+
+    .keyboard-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .keyboard {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 660px;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px;
+      background: #e8edf2;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .kb-row {
+      display: flex;
+      gap: 5px;
+    }
+
+    .key {
+      flex: 1;
+      height: 44px;
+      border-radius: 6px;
+      border: 1px solid #c3ccd6;
+      border-bottom-width: 2.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      position: relative;
+      user-select: none;
+      transition: transform 0.06s, background 0.1s, border-color 0.1s;
+    }
+
+    .key.wide-125 { flex: 1.25; }
+    .key.wide-15 { flex: 1.5; }
+    .key.wide-175 { flex: 1.75; }
+    .key.wide-20 { flex: 2.0; }
+    .key.wide-space { flex: 4.5; }
+    .key.special {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #dde3ea;
+    }
+
+    .key[data-finger="lp"] { background: var(--f-lp); }
+    .key[data-finger="lr"] { background: var(--f-lr); }
+    .key[data-finger="lm"] { background: var(--f-lm); }
+    .key[data-finger="li"] { background: var(--f-li); }
+    .key[data-finger="ri"] { background: var(--f-ri); }
+    .key[data-finger="rm"] { background: var(--f-rm); }
+    .key[data-finger="rr"] { background: var(--f-rr); }
+    .key[data-finger="rp"] { background: var(--f-rp); }
+    .key[data-finger="th"] { background: var(--f-th); }
+
+    .key.home-bump::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      width: 12px;
+      height: 2px;
+      border-radius: 2px;
+      background: #5a6575;
+    }
+
+    .key.home-only .k-label {
+      opacity: 0.18;
+    }
+
+    .key.home-only.home-bump .k-label {
+      opacity: 1;
+    }
+
+    .key.target {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      border-color: #134a41 !important;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(29, 107, 94, 0.35);
+    }
+
+    .key.target .k-label {
+      opacity: 1 !important;
+    }
+
+    .key.target.home-bump::after {
+      background: #ffffff;
+    }
+
+    .key.pressed-ok {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+      filter: brightness(0.92);
+    }
+
+    .key.pressed-err {
+      background: var(--error) !important;
+      color: #ffffff !important;
+      border-color: #9e2a2a !important;
+    }
+
+    .key .k-sub {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: -2px;
+    }
+
+    .key.target .k-sub {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 結果画面 */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .metric-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .weak-keys-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 16px;
+    }
+
+    .weak-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--error-soft);
+      border: 1px solid #e6b8b8;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      color: #8f2323;
+      font-weight: 600;
+    }
+
+    .weak-chip span {
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .ok-chip {
+      padding: 5px 12px;
+      border-radius: 7px;
+      background: var(--ok-soft);
+      border: 1px solid #b5dec4;
+      color: var(--ok);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 進捗・ヒートマップ画面 */
+    .hm-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.12);
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .history-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.history-table th,
+    table.history-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.history-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      background: var(--surface-subtle);
+    }
+
+    table.history-table td.num {
+      font-family: var(--mono);
+    }
+
+    .empty-state {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      padding: 16px 0;
+      text-align: center;
+    }
+
+    /* モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 36, 48, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .modal p {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* 隠し入力（IME検知・モバイル補助用） */
+    .sr-input {
+      position: fixed;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+    }
+
+    @media (max-width: 640px) {
+      .app { padding: 12px 10px 24px; }
+      .card { padding: 14px; }
+      .settings-row { gap: 10px 14px; }
+      .prompt-stage { min-height: 126px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="#e6f2ef" stroke="#1d6b5e" stroke-width="2.2"/>
+          <polygon points="20,8.5 30,14.2 30,25.8 20,31.5 10,25.8 10,14.2" fill="none" stroke="#1d6b5e" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+          <circle cx="20" cy="20" r="3.4" fill="#1d6b5e"/>
+        </svg>
+        <div>
+          <h1>化学タイピング</h1>
+          <p>日本語ローマ字・ブラインドタッチ練習</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="画面切り替え">
+        <button type="button" id="tab-practice" class="active">練習</button>
+        <button type="button" id="tab-progress">苦手キー・履歴</button>
+      </nav>
+    </header>
+
+    <!-- 練習タブ -->
+    <main id="view-practice">
+      <!-- 1. コース選択 -->
+      <section class="card" id="panel-setup">
+        <div class="intro-bar">
+          <div>
+            <h2>コースを選ぶ</h2>
+            <span class="sub">F・Jに人差し指を置き、画面のキーボードで位置と指を確認しながら進めます。</span>
+          </div>
+        </div>
+
+        <div class="course-grid" id="course-grid"></div>
+
+        <div class="settings-row">
+          <div class="setting-item">
+            <label for="opt-count">問題数</label>
+            <select id="opt-count">
+              <option value="5">5問</option>
+              <option value="10" selected>10問</option>
+              <option value="15">15問</option>
+              <option value="all">全問</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label for="opt-kb-mode">キーボード表示</label>
+            <select id="opt-kb-mode">
+              <option value="guide" selected>ガイドあり（文字＋色）</option>
+              <option value="home">ホームのみ（文字薄め）</option>
+              <option value="hidden">非表示（ブラインド）</option>
+            </select>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="opt-romaji" checked>
+            ローマ字ガイド表示
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="opt-memo" checked>
+            化学メモ表示
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="opt-sound">
+            打鍵音
+          </label>
+        </div>
+
+        <div class="start-row">
+          <span class="shortcut-hint">練習中は <kbd>Esc</kbd> で中断、半角英数モード（直接入力）で打ってください。</span>
+          <button type="button" class="btn-primary" id="btn-start">練習を始める</button>
+        </div>
+      </section>
+
+      <!-- 2. 練習中 -->
+      <section class="card hidden" id="panel-playing">
+        <div class="practice-top">
+          <div class="stats-strip">
+            <span class="stat-pill">コース: <strong id="stat-course">-</strong></span>
+            <span class="stat-pill">進捗 <strong id="stat-progress">0/0</strong></span>
+            <span class="stat-pill">正確率 <strong id="stat-acc">100%</strong></span>
+            <span class="stat-pill">速度 <strong id="stat-cpm">0</strong> 打/分</span>
+            <span class="stat-pill">連続正解 <strong id="stat-streak">0</strong></span>
+          </div>
+          <button type="button" class="btn-secondary" id="btn-quit">中断して戻る</button>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="prompt-stage" id="prompt-stage" tabindex="0">
+          <span class="prompt-badge" id="prompt-badge">Step 1</span>
+          <div class="prompt-display" id="prompt-display">水素</div>
+          <div class="prompt-kana" id="prompt-kana">すいそ</div>
+          <div class="prompt-romaji" id="prompt-romaji">suiso</div>
+          <div class="chem-memo" id="chem-memo">元素記号 H / 原子番号 1</div>
+          <div class="ime-warning hidden" id="ime-warning">全角入力が有効です。半角英数（直接入力）に切り替えてください。</div>
+        </div>
+
+        <div class="practice-controls-inline">
+          <label class="toggle-label">
+            <input type="checkbox" id="live-romaji" checked>
+            ローマ字ガイド
+          </label>
+          <div class="setting-item">
+            <label for="live-kb-mode">キーボード</label>
+            <select id="live-kb-mode">
+              <option value="guide">ガイドあり</option>
+              <option value="home">ホームのみ</option>
+              <option value="hidden">非表示</option>
+            </select>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="live-sound">
+            打鍵音
+          </label>
+        </div>
+      </section>
+
+      <!-- 指ガイド + キーボード表示カード -->
+      <section class="card hidden" id="panel-keyboard">
+        <div class="guide-panel">
+          <div class="finger-banner">
+            <svg class="hands-svg" viewBox="0 0 280 68" aria-hidden="true">
+              <!-- 左手 -->
+              <rect x="14" y="26" width="14" height="32" rx="7" id="hand-lp" fill="#f2e4ea" stroke="#9aa5b4" stroke-width="1.2"/>
+              <rect x="33" y="13" width="15" height="45" rx="7.5" id="hand-lr" fill="#f7ead8" stroke="#9aa5b4" stroke-width="1.2"/>
+              <rect x="53" y="7" width="15" height="51" rx="7.5" id="hand-lm" fill="#f5f1d6" stroke="#9aa5b4" stroke-width="1.2"/>
+              <rect x="73" y="14" width="15" height="44" rx="7.5" id="hand-li" fill="#dff0e5" stroke="#9aa5b4" stroke-width="1.2"/>
+              <rect x="94" y="34" width="18" height="24" rx="8" id="hand-lt" fill="#e9edf2" stroke="#9aa5b4" stroke-width="1.2"/>
+              <text x="61" y="66" text-anchor="middle" font-size="8.5" fill="#5a6575">左手</text>
+
+              <!-- 右手 -->
+              <rect x="168" y="34" width="18" height="24" rx="8" id="hand-rt" fill="#e9edf2" stroke="#9aa5b4" stroke-width="1.2"/>
+              <rect x="192" y="14" width="15" height="44" rx="7.5" id="hand-ri" fill="#dcecf7" stroke="#9aa5b4" stroke-width="1.2"/>
+              <rect x="212" y="7" width="15" height="51" rx="7.5" id="hand-rm" fill="#e3e5f8" stroke="#9aa5b4" stroke-width="1.2"/>
+              <rect x="232" y="13" width="15" height="45" rx="7.5" id="hand-rr" fill="#eee2f5" stroke="#9aa5b4" stroke-width="1.2"/>
+              <rect x="252" y="26" width="14" height="32" rx="7" id="hand-rp" fill="#f3e3e6" stroke="#9aa5b4" stroke-width="1.2"/>
+              <text x="219" y="66" text-anchor="middle" font-size="8.5" fill="#5a6575">右手</text>
+            </svg>
+            <div class="finger-text" id="finger-text">次のキー: -</div>
+          </div>
+
+          <div class="keyboard-wrap" id="keyboard-wrap">
+            <div class="keyboard" id="keyboard-live"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 結果画面 -->
+      <section class="card hidden" id="panel-result">
+        <div class="intro-bar">
+          <div>
+            <h2>練習結果</h2>
+            <span class="sub" id="result-course-label">-</span>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="metric-box">
+            <div class="metric-label">正確率</div>
+            <div class="metric-value" id="res-acc">0%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">打鍵速度</div>
+            <div class="metric-value" id="res-cpm">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">所要時間</div>
+            <div class="metric-value" id="res-time">0s</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">正解 / ミス</div>
+            <div class="metric-value" id="res-counts">0 / 0</div>
+          </div>
+        </div>
+
+        <div>
+          <strong style="font-size:0.88rem;">今回ミスが出たキー</strong>
+          <div class="weak-keys-list" id="res-weak-keys"></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn-primary" id="btn-retry">同じコースをもう一度</button>
+          <button type="button" class="btn-secondary hidden" id="btn-drill-weak">苦手キーを集中練習</button>
+          <button type="button" class="btn-secondary" id="btn-back-setup">コース選択へ</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 進捗・苦手キー タブ -->
+    <main id="view-progress" class="hidden">
+      <section class="card">
+        <div class="intro-bar">
+          <div>
+            <h2>キー別の正確率（ヒートマップ）</h2>
+            <span class="sub">累計の打鍵記録から、間違えやすいキーを色で示します。</span>
+          </div>
+          <button type="button" class="btn-secondary" id="btn-start-weak-from-tab">苦手キー集中練習へ</button>
+        </div>
+
+        <div class="hm-legend">
+          <span><i class="legend-dot" style="background:#edf0f4"></i>未打鍵</span>
+          <span><i class="legend-dot" style="background:#d9f0e2"></i>95%以上</span>
+          <span><i class="legend-dot" style="background:#fcf0cf"></i>85〜94%</span>
+          <span><i class="legend-dot" style="background:#f8d2d2"></i>85%未満</span>
+        </div>
+
+        <div class="keyboard-wrap">
+          <div class="keyboard" id="keyboard-heatmap"></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <strong style="font-size:0.88rem;">累計の苦手キー（正確率が低い順）</strong>
+          <div class="weak-keys-list" id="global-weak-keys"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="intro-bar">
+          <div>
+            <h2>練習履歴（直近20回）</h2>
+            <span class="sub">記録はこのブラウザ内にのみ保存されます。</span>
+          </div>
+          <button type="button" class="btn-danger" id="btn-reset-data">記録をリセット</button>
+        </div>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>日時</th>
+                <th>コース</th>
+                <th>問題数</th>
+                <th>正確率</th>
+                <th>速度 (打/分)</th>
+                <th>ミス数</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- リセット確認モーダル -->
+  <div class="modal-backdrop hidden" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal">
+      <h3 id="reset-modal-title">記録をリセットしますか？</h3>
+      <p>これまでのキー別正確率と練習履歴がすべて削除されます。元に戻すことはできません。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-cancel-reset">キャンセル</button>
+        <button type="button" class="btn-danger" id="btn-confirm-reset">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="text" id="ime-probe" class="sr-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true">
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================
+         1. データ定義（化学素材・JISキーボード・指配置）
+         ===================================================== */
+
+      const STORAGE_KEY = 'chem_typing_v1';
+
+      const COURSES = [
+        {
+          id: 'home',
+          step: 'STEP 1',
+          title: 'ホームポジション基礎',
+          desc: 'A・S・D・F・G・H・J・K・L中心の短い語。まずは指の戻しを安定させます。'
+        },
+        {
+          id: 'elements',
+          step: 'STEP 2',
+          title: '元素・基本物質',
+          desc: '水素・酸素・原子・イオンなど、2〜6文字の高校化学の基本用語。'
+        },
+        {
+          id: 'terms',
+          step: 'STEP 3',
+          title: '高校化学用語（長め）',
+          desc: '共有結合・酸化還元反応・ルシャトリエの原理など、拗音や長音を含む語。'
+        },
+        {
+          id: 'sentences',
+          step: 'STEP 4',
+          title: '化学の解説文',
+          desc: '句読点を含む短い解説文で、一定のテンポを保って打つ練習。'
+        },
+        {
+          id: 'weak',
+          step: 'STEP 5',
+          title: '苦手キー集中',
+          desc: '記録したミスが多いキーを含む語を優先的に出題します。'
+        }
+      ];
+
+      const WORD_BANK = {
+        home: [
+          { d: 'あ', k: 'あ', m: '母音（左手小指）' },
+          { d: 'か', k: 'か', m: '右手人差し指・中指（K→A）' },
+          { d: 'さ', k: 'さ', m: '左手薬指・小指（S→A）' },
+          { d: 'だ', k: 'だ', m: '左手中指・小指（D→A）' },
+          { d: 'は', k: 'は', m: '右手人差し指を少し左へ（H→A）' },
+          { d: 'が', k: 'が', m: '左手人差し指を少し右へ（G→A）' },
+          { d: 'じゃ', k: 'じゃ', m: 'ホームポジションのJから開始' },
+          { d: 'あさ', k: 'あさ', m: 'ホーム段だけの練習' },
+          { d: 'かさ', k: 'かさ', m: '右手K → 左手S' },
+          { d: 'はだ', k: 'はだ', m: '右手H → 左手D' },
+          { d: 'さか', k: 'さか', m: '左手S → 右手K' },
+          { d: 'だは', k: 'だは', m: '左手D → 右手H' },
+          { d: 'あか', k: 'あか', m: '左手A → 右手K' },
+          { d: 'さが', k: 'さが', m: '左手S → 左手G' },
+          { d: 'はか', k: 'はか', m: '右手H → 右手K' },
+          { d: 'だか', k: 'だか', m: '左手D → 右手K' },
+          { d: 'がさ', k: 'がさ', m: '左手G → 左手S' },
+          { d: 'はが', k: 'はが', m: '右手H → 左手G' }
+        ],
+        elements: [
+          { d: '水素', k: 'すいそ', m: 'H / 原子番号 1・最も軽い気体' },
+          { d: 'ヘリウム', k: 'へりうむ', m: 'He / 原子番号 2・貴ガス' },
+          { d: 'リチウム', k: 'りちうむ', m: 'Li / 原子番号 3・アルカリ金属' },
+          { d: 'ホウ素', k: 'ほうそ', m: 'B / 原子番号 5' },
+          { d: '炭素', k: 'たんそ', m: 'C / 原子番号 6・有機物の骨格' },
+          { d: '窒素', k: 'ちっそ', m: 'N / 原子番号 7・空気の約78%' },
+          { d: '酸素', k: 'さんそ', m: 'O / 原子番号 8・空気の約21%' },
+          { d: 'フッ素', k: 'ふっそ', m: 'F / 原子番号 9・最大の電気陰性度' },
+          { d: 'ネオン', k: 'ねおん', m: 'Ne / 原子番号 10・貴ガス' },
+          { d: 'ナトリウム', k: 'なとりうむ', m: 'Na / 原子番号 11・アルカリ金属' },
+          { d: 'マグネシウム', k: 'まぐねしうむ', m: 'Mg / 原子番号 12' },
+          { d: 'ケイ素', k: 'けいそ', m: 'Si / 原子番号 14・半導体材料' },
+          { d: 'リン', k: 'りん', m: 'P / 原子番号 15' },
+          { d: '硫黄', k: 'いおう', m: 'S / 原子番号 16' },
+          { d: '塩素', k: 'えんそ', m: 'Cl / 原子番号 17・ハロゲン' },
+          { d: 'アルゴン', k: 'あるごん', m: 'Ar / 原子番号 18・貴ガス' },
+          { d: 'カリウム', k: 'かりうむ', m: 'K / 原子番号 19・炎色反応は赤紫' },
+          { d: 'カルシウム', k: 'かるしうむ', m: 'Ca / 原子番号 20・炎色反応は橙赤' },
+          { d: '鉄', k: 'てつ', m: 'Fe / 原子番号 26・遷移元素' },
+          { d: '銅', k: 'どう', m: 'Cu / 原子番号 29・炎色反応は青緑' },
+          { d: '亜鉛', k: 'あえん', m: 'Zn / 原子番号 30・両性元素' },
+          { d: '銀', k: 'ぎん', m: 'Ag / 原子番号 47' },
+          { d: 'スズ', k: 'すず', m: 'Sn / 原子番号 50・両性元素' },
+          { d: 'ヨウ素', k: 'ようそ', m: 'I / 原子番号 53・昇華性' },
+          { d: '白金', k: 'はっきん', m: 'Pt / 原子番号 78・触媒として重要' },
+          { d: '金', k: 'きん', m: 'Au / 原子番号 79' },
+          { d: '水銀', k: 'すいぎん', m: 'Hg / 原子番号 80・常温で液体' },
+          { d: '鉛', k: 'なまり', m: 'Pb / 原子番号 82・両性元素' },
+          { d: '原子', k: 'げんし', m: '物質をつくる基本粒子' },
+          { d: '分子', k: 'ぶんし', m: '非金属原子が共有結合した粒子' },
+          { d: 'イオン', k: 'いおん', m: '電荷を帯びた原子や原子団' },
+          { d: '陽子', k: 'ようし', m: '原子核に含まれる正電荷の粒子' },
+          { d: '中性子', k: 'ちゅうせいし', m: '原子核に含まれる電荷0の粒子' },
+          { d: '電子', k: 'でんし', m: '負電荷を帯びた軽い粒子' },
+          { d: '同位体', k: 'どういたい', m: '陽子数が同じで中性子数が異なる原子' },
+          { d: '物質量', k: 'ぶっしつりょう', m: '単位はmol（モル）' },
+          { d: '水', k: 'みず', m: 'H₂O・代表的な極性分子' },
+          { d: '酸', k: 'さん', m: '水溶液中でH⁺を生じる物質' },
+          { d: '塩基', k: 'えんき', m: '水溶液中でOH⁻を生じる物質' },
+          { d: '中和', k: 'ちゅうわ', m: '酸と塩基が反応して塩と水を生じる' },
+          { d: '酸化', k: 'さんか', m: '電子を失う／酸化数が増える反応' },
+          { d: '還元', k: 'かんげん', m: '電子を受け取る／酸化数が減る反応' },
+          { d: '触媒', k: 'しょくばい', m: '自身は変化せず反応速度を変える' },
+          { d: '塩酸', k: 'えんさん', m: '塩化水素 HCl の水溶液' },
+          { d: '硫酸', k: 'りゅうさん', m: 'H₂SO₄・2価の強酸' },
+          { d: '硝酸', k: 'しょうさん', m: 'HNO₃・酸化作用をもつ強酸' },
+          { d: '酢酸', k: 'さくさん', m: 'CH₃COOH・1価の弱酸' },
+          { d: 'アンモニア', k: 'あんもにあ', m: 'NH₃・1価の弱塩基' },
+          { d: 'メタン', k: 'めたん', m: 'CH₄・最も簡単なアルカン' },
+          { d: 'エタノール', k: 'えたのーる', m: 'C₂H₅OH・代表的なアルコール' },
+          { d: 'ベンゼン', k: 'べんぜん', m: 'C₆H₆・正六角形の芳香族' },
+          { d: 'フェノール', k: 'ふぇのーる', m: 'C₆H₅OH・弱酸性を示す' },
+          { d: 'アセチレン', k: 'あせちれん', m: 'C₂H₂・三重結合をもつアルキン' }
+        ],
+        terms: [
+          { d: '共有結合', k: 'きょうゆうけつごう', m: '非金属原子どうしが電子対を共有' },
+          { d: 'イオン結合', k: 'いおんけつごう', m: '陽イオンと陰イオンの静電気的引力' },
+          { d: '金属結合', k: 'きんぞくけつごう', m: '自由電子による金属の結合' },
+          { d: '水素結合', k: 'すいそけつごう', m: 'F, O, N に結合したHが関わる分子間力' },
+          { d: '電気陰性度', k: 'でんきいんせいど', m: '共有電子対を引き寄せる強さ' },
+          { d: 'イオン化エネルギー', k: 'いおんかえねるぎー', m: '電子1個を取り去る最小エネルギー' },
+          { d: '電子親和力', k: 'でんししんわりょく', m: '電子1個を受け取るとき放出するエネルギー' },
+          { d: '質量数', k: 'しつりょうすう', m: '陽子の数と中性子の数の和' },
+          { d: '中和滴定', k: 'ちゅうわてきてい', m: '未知の濃度を中和反応で求める操作' },
+          { d: '酸化還元反応', k: 'さんかかんげんはんのう', m: '電子の授受を伴う化学反応' },
+          { d: '化学平衡', k: 'かがくへいこう', m: '正反応と逆反応の速度が等しい状態' },
+          { d: '電離平衡', k: 'でんりへいこう', m: '弱電解質の電離と結合の平衡' },
+          { d: '溶解度積', k: 'ようかいどせき', m: '難溶性塩の飽和溶液でのイオン積' },
+          { d: 'ルシャトリエの原理', k: 'るしゃとりえのげんり', m: '変化を和らげる向きに平衡が移動' },
+          { d: 'ボイル・シャルルの法則', k: 'ぼいるしゃるのほうそく', m: 'PV/T が一定になる気体の法則' },
+          { d: 'ヘスの法則', k: 'へすのほうそく', m: '反応エンタルピーは経路によらず一定' },
+          { d: 'アボガドロ定数', k: 'あぼがどろていすう', m: '約 6.02 × 10²³ /mol' },
+          { d: '塩化ナトリウム', k: 'えんかなとりうむ', m: 'NaCl・食塩の主成分' },
+          { d: '水酸化ナトリウム', k: 'すいさんかなとりうむ', m: 'NaOH・潮解性のある強塩基' },
+          { d: '炭酸水素ナトリウム', k: 'たんさんすいそなとりうむ', m: 'NaHCO₃・弱塩基性' },
+          { d: '硫酸銅', k: 'りゅうさんどう', m: 'CuSO₄・無水物は白色、五水和物は青色' },
+          { d: '活性化エネルギー', k: 'かっせいかえねるぎー', m: '反応が起こるのに必要なエネルギー障壁' },
+          { d: 'エンタルピー', k: 'えんたるぴー', m: '定圧下での熱の出入りを表す状態量' },
+          { d: 'アミノ酸', k: 'あみのさん', m: 'アミノ基とカルボキシ基をもつ化合物' },
+          { d: 'ブドウ糖', k: 'ぶどうとう', m: 'グルコース・代表的な単糖類' },
+          { d: 'デンプン', k: 'でんぷん', m: 'α-グルコースが縮合重合した多糖類' },
+          { d: 'ポリエチレン', k: 'ぽりえちれん', m: 'エチレンの付加重合で得られる樹脂' },
+          { d: 'ナイロン', k: 'ないろん', m: 'アミド結合をもつ代表的な合成繊維' },
+          { d: 'アルミニウム', k: 'あるみにうむ', m: 'Al・酸化皮膜をつくる両性元素' },
+          { d: '希ガス', k: 'きがす', m: '18族元素・最外殻電子が安定な配置' }
+        ],
+        sentences: [
+          { d: '水は水素と酸素からできている。', k: 'みずはすいそとさんそからできている。', m: '組成式 H₂O' },
+          { d: '酸性の水溶液はpHが7より小さい。', k: 'さんせいのすいようえきはぴーえいちがななよりちいさい。', m: '25℃の水溶液の場合' },
+          { d: '塩基は水に溶けて水酸化物イオンを出す。', k: 'えんきはみずにとけてすいさんかぶついおんをだす。', m: 'アレニウスの定義' },
+          { d: '電子を失う反応を酸化という。', k: 'でんしをうしなうはんのうをさんかという。', m: '同時に還元も起こる' },
+          { d: '触媒は活性化エネルギーを低くする。', k: 'しょくばいはかっせいかえねるぎーをひくくする。', m: '反応エンタルピーは変えない' },
+          { d: '炭素原子は4つの共有結合をつくる。', k: 'たんそげんしはよんつのきょうゆうけつごうをつくる。', m: '原子価は4' },
+          { d: '温度が上がると、多くの固体の溶解度は大きくなる。', k: 'おんどがあがると、おおくのこたいのようかいどはおおきくなる。', m: '気体の溶解度は逆の傾向' },
+          { d: '物質量1モルあたりの粒子の数は一定である。', k: 'ぶっしつりょういちもるあたりのりゅうしのかずはいっていである。', m: 'アボガドロ定数' },
+          { d: '炎色反応はアルカリ金属などの検出に使う。', k: 'えんしょくはんのうはあるかりきんぞくなどのかんしゅつにつかう。', m: 'Liは赤、Naは黄、Kは赤紫' },
+          { d: '中和反応では、酸と塩基から塩と水が生じる。', k: 'ちゅうわはんのうでは、さんとえんきからえんとうみずがしょうじる。', m: 'H⁺ + OH⁻ → H₂O' },
+          { d: '質量保存の法則は、化学反応の前後で成り立つ。', k: 'しつりょうほぞんのほうそくは、かがくはんのうのぜんごでなりたつ。', m: '原子の種類と数は不変' },
+          { d: '電気陰性度はフッ素が最も大きい。', k: 'でんきいんせいどはふっそがもっともおおきい。', m: 'ポーリングの尺度で約4.0' }
+        ]
+      };
+      /* 注意: 上記sentencesの読み誤りを1箇所修正 */
+      WORD_BANK.sentences[8] = {
+        d: '炎色反応はアルカリ金属などの検出に使う。',
+        k: 'えんしょくはんのうはあるかりきんぞくなどのけんしゅつにつかう。',
+        m: 'Liは赤、Naは黄、Kは赤紫'
+      };
+      WORD_BANK.sentences[9] = {
+        d: '中和反応では、酸と塩基から塩と水が生じる。',
+        k: 'ちゅうわはんのうでは、さんとえんきからえんとみずがしょうじる。',
+        m: 'H⁺ + OH⁻ → H₂O'
+      };
+
+      const ALL_WORDS = [
+        ...WORD_BANK.elements,
+        ...WORD_BANK.terms,
+        ...WORD_BANK.sentences
+      ];
+
+      /* JIS標準キーボード配列（表示用と指マッピング） */
+      const KB_ROWS = [
+        [
+          { k: '1', f: 'lp' }, { k: '2', f: 'lr' }, { k: '3', f: 'lm' }, { k: '4', f: 'li' }, { k: '5', f: 'li' },
+          { k: '6', f: 'ri' }, { k: '7', f: 'ri' }, { k: '8', f: 'rm' }, { k: '9', f: 'lr' }, { k: '0', f: 'rp' },
+          { k: '-', f: 'rp', sub: 'ー' }, { k: '^', f: 'rp' }, { k: '\\', f: 'rp' }, { k: 'BS', f: 'rp', cls: 'special wide-125' }
+        ],
+        [
+          { k: 'Tab', f: 'lp', cls: 'special wide-125' },
+          { k: 'q', f: 'lp' }, { k: 'w', f: 'lr' }, { k: 'e', f: 'lm' }, { k: 'r', f: 'li' }, { k: 't', f: 'li' },
+          { k: 'y', f: 'ri' }, { k: 'u', f: 'ri' }, { k: 'i', f: 'rm' }, { k: 'o', f: 'rr' }, { k: 'p', f: 'rp' },
+          { k: '@', f: 'rp' }, { k: '[', f: 'rp' }, { k: 'Enter', f: 'rp', cls: 'special wide-125' }
+        ],
+        [
+          { k: '英数', f: 'lp', cls: 'special wide-15' },
+          { k: 'a', f: 'lp' }, { k: 's', f: 'lr' }, { k: 'd', f: 'lm' }, { k: 'f', f: 'li', bump: true }, { k: 'g', f: 'li' },
+          { k: 'h', f: 'ri' }, { k: 'j', f: 'ri', bump: true }, { k: 'k', f: 'rm' }, { k: 'l', f: 'rr' },
+          { k: ';', f: 'rp' }, { k: ':', f: 'rp' }, { k: ']', f: 'rp' }
+        ],
+        [
+          { k: 'Shift', f: 'lp', cls: 'special wide-175' },
+          { k: 'z', f: 'lp' }, { k: 'x', f: 'lr' }, { k: 'c', f: 'lm' }, { k: 'v', f: 'li' }, { k: 'b', f: 'li' },
+          { k: 'n', f: 'ri' }, { k: 'm', f: 'ri' }, { k: ',', f: 'rm', sub: '、' }, { k: '.', f: 'rr', sub: '。' },
+          { k: '/', f: 'rp' }, { k: '_', f: 'rp' }, { k: 'Shift', f: 'rp', cls: 'special wide-175' }
+        ],
+        [
+          { k: 'Ctrl', f: 'lp', cls: 'special wide-125' },
+          { k: '無変換', f: 'lt', cls: 'special wide-125' },
+          { k: ' ', label: 'Space', f: 'th', cls: 'special wide-space' },
+          { k: '変換', f: 'rt', cls: 'special wide-125' },
+          { k: 'Ctrl', f: 'rp', cls: 'special wide-125' }
+        ]
+      ];
+      /* 9の指を右薬指に修正 */
+      KB_ROWS[0][8].f = 'rr';
+
+      const FINGER_NAMES = {
+        lp: '左手・小指',
+        lr: '左手・薬指',
+        lm: '左手・中指',
+        li: '左手・人差し指',
+        lt: '左手・親指',
+        rt: '右手・親指',
+        ri: '右手・人差し指',
+        rm: '右手・中指',
+        rr: '右手・薬指',
+        rp: '右手・小指',
+        th: '親指'
+      };
+
+      const KEY_FINGER_MAP = {};
+      KB_ROWS.forEach(row => {
+        row.forEach(item => {
+          if (item.k.length === 1) {
+            KEY_FINGER_MAP[item.k.toLowerCase()] = item.f;
+          }
+        });
+      });
+
+      /* =====================================================
+         2. 柔軟なローマ字変換テーブル
+         ===================================================== */
+
+      const ROMA_TABLE = {
+        'あ': ['a'], 'い': ['i', 'yi'], 'う': ['u', 'wu', 'whu'], 'え': ['e'], 'お': ['o'],
+        'か': ['ka', 'ca'], 'き': ['ki'], 'く': ['ku', 'cu', 'qu'], 'け': ['ke'], 'こ': ['ko', 'co'],
+        'さ': ['sa'], 'し': ['si', 'shi', 'ci'], 'す': ['su'], 'せ': ['se', 'ce'], 'そ': ['so'],
+        'た': ['ta'], 'ち': ['ti', 'chi'], 'つ': ['tu', 'tsu'], 'て': ['te'], 'と': ['to'],
+        'な': ['na'], 'に': ['ni'], 'ぬ': ['nu'], 'ね': ['ne'], 'の': ['no'],
+        'は': ['ha'], 'ひ': ['hi'], 'ふ': ['hu', 'fu'], 'へ': ['he'], 'ほ': ['ho'],
+        'ま': ['ma'], 'み': ['mi'], 'む': ['mu'], 'め': ['me'], 'も': ['mo'],
+        'や': ['ya'], 'ゆ': ['yu'], 'よ': ['yo'],
+        'ら': ['ra'], 'り': ['ri'], 'る': ['ru'], 'れ': ['re'], 'ろ': ['ro'],
+        'わ': ['wa'], 'を': ['wo'], 'ん': ['nn', 'xn'],
+        'が': ['ga'], 'ぎ': ['gi'], 'ぐ': ['gu'], 'げ': ['ge'], 'ご': ['go'],
+        'ざ': ['za'], 'じ': ['zi', 'ji'], 'ず': ['zu'], 'ぜ': ['ze'], 'ぞ': ['zo'],
+        'だ': ['da'], 'ぢ': ['di'], 'づ': ['du'], 'で': ['de'], 'ど': ['do'],
+        'ば': ['ba'], 'び': ['bi'], 'ぶ': ['bu'], 'べ': ['be'], 'ぼ': ['bo'],
+        'ぱ': ['pa'], 'ぴ': ['pi'], 'ぷ': ['pu'], 'ぺ': ['pe'], 'ぽ': ['po'],
+        'ぁ': ['xa', 'la'], 'ぃ': ['xi', 'li'], 'ぅ': ['xu', 'lu'], 'ぇ': ['xe', 'le'], 'ぉ': ['xo', 'lo'],
+        'ゃ': ['xya', 'lya'], 'ゅ': ['xyu', 'lyu'], 'ょ': ['xyo', 'lyo'],
+        'っ': ['xtu', 'ltu', 'xtsu', 'ltsu'],
+        'きゃ': ['kya'], 'きゅ': ['kyu'], 'きょ': ['kyo'],
+        'しゃ': ['sya', 'sha'], 'しゅ': ['syu', 'shu'], 'しょ': ['syo', 'sho'],
+        'ちゃ': ['tya', 'cha', 'cya'], 'ちゅ': ['tyu', 'chu', 'cyu'], 'ちょ': ['tyo', 'cho', 'cyo'],
+        'にゃ': ['nya'], 'にゅ': ['nyu'], 'にょ': ['nyo'],
+        'ひゃ': ['hya'], 'ひゅ': ['hyu'], 'ひょ': ['hyo'],
+        'みゃ': ['mya'], 'みゅ': ['myu'], 'みょ': ['myo'],
+        'りゃ': ['rya'], 'りゅ': ['ryu'], 'りょ': ['ryo'],
+        'ぎゃ': ['gya'], 'ぎゅ': ['gyu'], 'ぎょ': ['gyo'],
+        'じゃ': ['ja', 'zya', 'jya'], 'じゅ': ['ju', 'zyu', 'jyu'], 'じょ': ['jo', 'zyo', 'jyo'],
+        'びゃ': ['bya'], 'びゅ': ['byu'], 'びょ': ['byo'],
+        'ぴゃ': ['pya'], 'ぴゅ': ['pyu'], 'ぴょ': ['pyo'],
+        'ふぁ': ['fa', 'fwa'], 'ふぃ': ['fi', 'fwi'], 'ふぇ': ['fe', 'fwe'], 'ふぉ': ['fo', 'fwo'],
+        'てぃ': ['thi'], 'でぃ': ['dhi'], 'うぃ': ['wi'], 'うぇ': ['we'],
+        'ー': ['-'], '、': [','], '。': ['.']
+      };
+
+      const DIGRAPHS = new Set(Object.keys(ROMA_TABLE).filter(k => k.length === 2));
+
+      /* かな文字列をトークン列に分解（各トークンが許容ローマ字候補を持つ） */
+      function tokenizeKana(kana) {
+        const tokens = [];
+        let i = 0;
+        while (i < kana.length) {
+          const two = kana.slice(i, i + 2);
+          if (i + 1 < kana.length && DIGRAPHS.has(two)) {
+            tokens.push({ kana: two, opts: [...ROMA_TABLE[two]], typed: '' });
+            i += 2;
+            continue;
+          }
+          const ch = kana[i];
+          if (ch === 'っ' && i + 1 < kana.length) {
+            const nextTwo = kana.slice(i + 1, i + 3);
+            const nextUnit = (i + 2 <= kana.length && DIGRAPHS.has(nextTwo)) ? nextTwo : kana[i + 1];
+            const nextOpts = ROMA_TABLE[nextUnit] || [nextUnit];
+            const doubles = new Set();
+            nextOpts.forEach(o => {
+              const first = o[0];
+              if (first && /[a-z]/.test(first) && !'aeioun'.includes(first)) {
+                doubles.add(first);
+              }
+            });
+            const opts = [...doubles, ...ROMA_TABLE['っ']];
+            tokens.push({ kana: 'っ', opts, typed: '' });
+            i += 1;
+            continue;
+          }
+          if (ch === 'ん') {
+            const next = kana[i + 1];
+            const opts = ['nn', 'xn'];
+            if (next) {
+              const nextTwo = kana.slice(i + 1, i + 3);
+              const nextUnit = (i + 2 <= kana.length && DIGRAPHS.has(nextTwo)) ? nextTwo : next;
+              const nextOpts = ROMA_TABLE[nextUnit] || [nextUnit];
+              const canSingleN = nextOpts.every(o => {
+                const f = o[0];
+                return f && !'aeiouny'.includes(f) && /[a-z]/.test(f);
+              });
+              if (canSingleN) {
+                opts.unshift('n');
+              }
+            }
+            tokens.push({ kana: 'ん', opts, typed: '' });
+            i += 1;
+            continue;
+          }
+          const base = ROMA_TABLE[ch] || [ch];
+          tokens.push({ kana: ch, opts: [...base], typed: '' });
+          i += 1;
+        }
+        return tokens;
+      }
+
+      /* =====================================================
+         3. 状態管理・永続化
+         ===================================================== */
+
+      let store = loadStore();
+
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              keyStats: parsed.keyStats || {},
+              history: Array.isArray(parsed.history) ? parsed.history : []
+            };
+          }
+        } catch (e) {
+          /* localStorage不可の環境ではメモリ内のみ使用 */
+        }
+        return { keyStats: {}, history: [] };
+      }
+
+      function saveStore() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {
+          /* 無視 */
+        }
+      }
+
+      let state = {
+        tab: 'practice',
+        selectedCourse: 'elements',
+        mode: 'setup', // setup | playing | result
+        queue: [],
+        qIndex: 0,
+        tokens: [],
+        tokIndex: 0,
+        correctKeys: 0,
+        missKeys: 0,
+        streak: 0,
+        sessionKeyMiss: {},
+        sessionStartTime: 0,
+        lastError: false,
+        soundEnabled: false,
+        showRomaji: true,
+        showMemo: true,
+        kbMode: 'guide',
+        countSetting: '10',
+        activeCourseId: 'elements'
+      };
+
+      /* =====================================================
+         4. Web Audio（打鍵音）
+         ===================================================== */
+
+      let audioCtx = null;
+      function playTone(isError) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = isError ? 'sawtooth' : 'sine';
+          osc.frequency.value = isError ? 190 : 540;
+          gain.gain.setValueAtTime(isError ? 0.05 : 0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (isError ? 0.09 : 0.04));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (isError ? 0.1 : 0.045));
+        } catch (e) {
+          /* 再生失敗時は無音 */
+        }
+      }
+
+      /* =====================================================
+         5. DOM要素キャッシュ & UI生成
+         ===================================================== */
+
+      const $ = id => document.getElementById(id);
+
+      const liveKeyEls = {};
+      const hmKeyEls = {};
+
+      function buildKeyboard(container, mapOut, isHeatmap) {
+        container.innerHTML = '';
+        KB_ROWS.forEach(row => {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'kb-row';
+          row.forEach(item => {
+            const el = document.createElement('div');
+            el.className = 'key' + (item.cls ? ' ' + item.cls : '') + (item.bump ? ' home-bump' : '');
+            if (!isHeatmap && (!item.cls || !item.cls.includes('special'))) {
+              el.dataset.finger = item.f;
+            }
+            const label = document.createElement('span');
+            label.className = 'k-label';
+            label.textContent = item.label || item.k.toUpperCase();
+            el.appendChild(label);
+            if (item.sub) {
+              const sub = document.createElement('span');
+              sub.className = 'k-sub';
+              sub.textContent = item.sub;
+              el.appendChild(sub);
+            }
+            if (item.k.length === 1) {
+              mapOut[item.k.toLowerCase()] = el;
+            }
+            rowEl.appendChild(el);
+          });
+          container.appendChild(rowEl);
+        });
+      }
+
+      function renderCourseGrid() {
+        const grid = $('course-grid');
+        grid.innerHTML = '';
+        COURSES.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'course-btn' + (state.selectedCourse === c.id ? ' selected' : '');
+          btn.innerHTML =
+            '<span class="course-step">' + c.step + '</span>' +
+            '<span class="course-title">' + c.title + '</span>' +
+            '<span class="course-desc">' + c.desc + '</span>';
+          btn.addEventListener('click', () => {
+            state.selectedCourse = c.id;
+            renderCourseGrid();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      /* =====================================================
+         6. 苦手キー取得 & 問題キュー作成
+         ===================================================== */
+
+      function getWeakKeys(sourceStats, limit) {
+        const entries = Object.keys(sourceStats)
+          .map(k => {
+            const s = sourceStats[k];
+            const total = (s.hit || 0) + (s.miss || 0);
+            if (total === 0) return null;
+            return { key: k, hit: s.hit || 0, miss: s.miss || 0, total, acc: (s.hit || 0) / total };
+          })
+          .filter(x => x && x.miss > 0);
+        entries.sort((a, b) => a.acc - b.acc || b.miss - a.miss);
+        return typeof limit === 'number' ? entries.slice(0, limit) : entries;
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function buildQueue(courseId, countStr) {
+        let pool = [];
+        if (courseId === 'weak') {
+          const weak = getWeakKeys(store.keyStats, 6).map(x => x.key);
+          const targets = weak.length > 0 ? weak : ['b', 'g', 'h', 'p', 'r', 'y', '-'];
+          pool = ALL_WORDS.filter(w => {
+            const sample = tokenizeKana(w.k).map(t => t.opts[0]).join('');
+            return targets.some(ch => sample.includes(ch));
+          });
+          if (pool.length === 0) pool = WORD_BANK.elements.slice();
+        } else {
+          pool = (WORD_BANK[courseId] || WORD_BANK.elements).slice();
+        }
+        pool = shuffle(pool);
+        if (countStr === 'all') return pool;
+        const n = parseInt(countStr, 10) || 10;
+        return pool.slice(0, Math.min(n, pool.length));
+      }
+
+      /* =====================================================
+         7. 画面切り替え & 描画
+         ===================================================== */
+
+      function switchTab(tab) {
+        state.tab = tab;
+        $('tab-practice').classList.toggle('active', tab === 'practice');
+        $('tab-progress').classList.toggle('active', tab === 'progress');
+        $('view-practice').classList.toggle('hidden', tab !== 'practice');
+        $('view-progress').classList.toggle('hidden', tab !== 'progress');
+        if (tab === 'progress') {
+          renderProgressTab();
+        }
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        $('panel-setup').classList.toggle('hidden', mode !== 'setup');
+        $('panel-playing').classList.toggle('hidden', mode !== 'playing');
+        $('panel-keyboard').classList.toggle('hidden', mode !== 'playing');
+        $('panel-result').classList.toggle('hidden', mode !== 'result');
+      }
+
+      function getCurrentTargetChar() {
+        const tok = state.tokens[state.tokIndex];
+        if (!tok) return '';
+        const candidate = tok.opts.find(o => o.startsWith(tok.typed)) || tok.opts[0];
+        return candidate[tok.typed.length] || '';
+      }
+
+      function getFingerText(ch) {
+        if (!ch) return '次のキー: -';
+        const f = KEY_FINGER_MAP[ch.toLowerCase()];
+        const fname = FINGER_NAMES[f] || '';
+        const disp = ch === ' ' ? 'Space' : ch.toUpperCase();
+        return fname ? (fname + ' → ' + disp) : ('次のキー: ' + disp);
+      }
+
+      function updateHandHighlight(ch) {
+        const ids = ['lp', 'lr', 'lm', 'li', 'lt', 'rt', 'ri', 'rm', 'rr', 'rp'];
+        ids.forEach(id => {
+          const el = $('hand-' + id);
+          if (!el) return;
+          el.setAttribute('stroke', '#9aa5b4');
+          el.setAttribute('stroke-width', '1.2');
+        });
+        if (!ch) return;
+        const f = KEY_FINGER_MAP[ch.toLowerCase()];
+        const targets = f === 'th' ? ['lt', 'rt'] : (f ? [f] : []);
+        targets.forEach(id => {
+          const el = $('hand-' + id);
+          if (!el) return;
+          el.setAttribute('stroke', '#1d6b5e');
+          el.setAttribute('stroke-width', '3.2');
+        });
+      }
+
+      function applyKeyboardMode() {
+        const wrap = $('keyboard-wrap');
+        wrap.classList.toggle('hidden', state.kbMode === 'hidden');
+        Object.keys(liveKeyEls).forEach(k => {
+          liveKeyEls[k].classList.toggle('home-only', state.kbMode === 'home');
+        });
+      }
+
+      function renderLivePrompt() {
+        const item = state.queue[state.qIndex];
+        if (!item) return;
+
+        const course = COURSES.find(c => c.id === state.activeCourseId);
+        $('stat-course').textContent = course ? course.title : '-';
+        $('stat-progress').textContent = (state.qIndex + 1) + '/' + state.queue.length;
+
+        const total = state.correctKeys + state.missKeys;
+        const acc = total > 0 ? Math.round((state.correctKeys / total) * 100) : 100;
+        $('stat-acc').textContent = acc + '%';
+
+        const elapsedMin = Math.max((Date.now() - state.sessionStartTime) / 60000, 0.01);
+        const cpm = state.correctKeys > 0 ? Math.round(state.correctKeys / elapsedMin) : 0;
+        $('stat-cpm').textContent = String(cpm);
+        $('stat-streak').textContent = String(state.streak);
+
+        const pct = (state.qIndex / state.queue.length) * 100;
+        $('progress-fill').style.width = pct + '%';
+
+        $('prompt-badge').textContent = course ? course.step : '練習';
+        $('prompt-display').textContent = item.d;
+
+        // かな表示
+        let kanaHtml = '';
+        state.tokens.forEach((tok, idx) => {
+          if (idx < state.tokIndex) {
+            kanaHtml += '<span class="k-done">' + escapeHtml(tok.kana) + '</span>';
+          } else if (idx === state.tokIndex) {
+            kanaHtml += '<span class="k-curr">' + escapeHtml(tok.kana) + '</span>';
+          } else {
+            kanaHtml += escapeHtml(tok.kana);
+          }
+        });
+        $('prompt-kana').innerHTML = kanaHtml;
+
+        // ローマ字表示
+        let doneStr = '';
+        let currChar = '';
+        let restStr = '';
+        state.tokens.forEach((tok, idx) => {
+          if (idx < state.tokIndex) {
+            doneStr += tok.typed;
+          } else if (idx === state.tokIndex) {
+            const best = tok.opts.find(o => o.startsWith(tok.typed)) || tok.opts[0];
+            doneStr += tok.typed;
+            currChar = best[tok.typed.length] || '';
+            restStr += best.slice(tok.typed.length + 1);
+          } else {
+            restStr += tok.opts[0];
+          }
+        });
+
+        const romajiEl = $('prompt-romaji');
+        romajiEl.classList.toggle('masked', !state.showRomaji);
+        romajiEl.innerHTML =
+          '<span class="r-done">' + escapeHtml(doneStr) + '</span>' +
+          '<span class="r-curr' + (state.lastError ? ' is-error' : '') + '">' + escapeHtml(currChar) + '</span>' +
+          '<span class="r-rest">' + escapeHtml(restStr) + '</span>';
+
+        const memoEl = $('chem-memo');
+        memoEl.classList.toggle('hidden', !state.showMemo || !item.m);
+        memoEl.textContent = item.m || '';
+
+        // ターゲットキーハイライト
+        Object.keys(liveKeyEls).forEach(k => liveKeyEls[k].classList.remove('target'));
+        const target = currChar.toLowerCase();
+        if (target && liveKeyEls[target]) {
+          liveKeyEls[target].classList.add('target');
+        }
+        $('finger-text').textContent = getFingerText(target);
+        updateHandHighlight(target);
+        applyKeyboardMode();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      /* =====================================================
+         8. 練習開始・キー判定・結果保存
+         ===================================================== */
+
+      function startSession(courseId) {
+        state.activeCourseId = courseId || state.selectedCourse;
+        state.selectedCourse = state.activeCourseId;
+        state.countSetting = $('opt-count').value;
+        state.kbMode = $('opt-kb-mode').value;
+        state.showRomaji = $('opt-romaji').checked;
+        state.showMemo = $('opt-memo').checked;
+        state.soundEnabled = $('opt-sound').checked;
+
+        $('live-romaji').checked = state.showRomaji;
+        $('live-kb-mode').value = state.kbMode;
+        $('live-sound').checked = state.soundEnabled;
+
+        state.queue = buildQueue(state.activeCourseId, state.countSetting);
+        state.qIndex = 0;
+        state.correctKeys = 0;
+        state.missKeys = 0;
+        state.streak = 0;
+        state.sessionKeyMiss = {};
+        state.lastError = false;
+        state.sessionStartTime = Date.now();
+
+        loadCurrentItem();
+        switchTab('practice');
+        setMode('playing');
+        $('ime-warning').classList.add('hidden');
+        $('prompt-stage').focus();
+      }
+
+      function loadCurrentItem() {
+        const item = state.queue[state.qIndex];
+        state.tokens = tokenizeKana(item.k);
+        state.tokIndex = 0;
+        state.lastError = false;
+        renderLivePrompt();
+      }
+
+      function recordKeyStat(targetChar, isHit) {
+        const k = targetChar.toLowerCase();
+        if (!store.keyStats[k]) store.keyStats[k] = { hit: 0, miss: 0 };
+        if (isHit) {
+          store.keyStats[k].hit += 1;
+        } else {
+          store.keyStats[k].miss += 1;
+          state.sessionKeyMiss[k] = (state.sessionKeyMiss[k] || 0) + 1;
+        }
+      }
+
+      function flashKey(keyChar, isOk) {
+        const el = liveKeyEls[keyChar.toLowerCase()];
+        if (!el) return;
+        const cls = isOk ? 'pressed-ok' : 'pressed-err';
+        el.classList.add(cls);
+        setTimeout(() => el.classList.remove(cls), 140);
+      }
+
+      function handleTypingKey(e) {
+        if (state.tab !== 'practice' || state.mode !== 'playing') return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setMode('setup');
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        // IME有効時の検知
+        if (e.isComposing || e.key === 'Process') {
+          $('ime-warning').classList.remove('hidden');
+          return;
+        }
+
+        if (e.key.length !== 1) return;
+        const input = e.key.toLowerCase();
+        // 全角文字が直接来た場合
+        if (input.charCodeAt(0) > 127) {
+          $('ime-warning').classList.remove('hidden');
+          return;
+        }
+
+        e.preventDefault();
+        $('ime-warning').classList.add('hidden');
+
+        const tok = state.tokens[state.tokIndex];
+        if (!tok) return;
+
+        const nextTyped = tok.typed + input;
+        const matched = tok.opts.filter(o => o.startsWith(nextTyped));
+
+        const expectedChar = getCurrentTargetChar();
+
+        if (matched.length > 0) {
+          tok.typed = nextTyped;
+          state.correctKeys += 1;
+          state.streak += 1;
+          state.lastError = false;
+          recordKeyStat(input, true);
+          playTone(false);
+          flashKey(input, true);
+
+          if (matched.includes(tok.typed)) {
+            state.tokIndex += 1;
+            if (state.tokIndex >= state.tokens.length) {
+              state.qIndex += 1;
+              if (state.qIndex >= state.queue.length) {
+                finishSession();
+                return;
+              }
+              loadCurrentItem();
+              return;
+            }
+          }
+          renderLivePrompt();
+        } else {
+          state.missKeys += 1;
+          state.streak = 0;
+          state.lastError = true;
+          if (expectedChar) recordKeyStat(expectedChar, false);
+          playTone(true);
+          flashKey(input, false);
+          const stage = $('prompt-stage');
+          stage.classList.add('error-flash');
+          setTimeout(() => stage.classList.remove('error-flash'), 120);
+          renderLivePrompt();
+        }
+      }
+
+      function finishSession() {
+        const elapsedSec = Math.max((Date.now() - state.sessionStartTime) / 1000, 0.5);
+        const total = state.correctKeys + state.missKeys;
+        const acc = total > 0 ? Math.round((state.correctKeys / total) * 100) : 0;
+        const cpm = Math.round(state.correctKeys / (elapsedSec / 60));
+
+        const course = COURSES.find(c => c.id === state.activeCourseId);
+        const courseTitle = course ? course.title : '練習';
+
+        store.history.unshift({
+          date: formatNow(),
+          course: courseTitle,
+          count: state.queue.length,
+          acc,
+          cpm,
+          miss: state.missKeys
+        });
+        if (store.history.length > 20) store.history = store.history.slice(0, 20);
+        saveStore();
+
+        $('result-course-label').textContent = courseTitle + '（' + state.queue.length + '問）';
+        $('res-acc').textContent = acc + '%';
+        $('res-cpm').textContent = cpm + ' 打/分';
+        $('res-time').textContent = elapsedSec.toFixed(1) + '秒';
+        $('res-counts').textContent = state.correctKeys + ' / ' + state.missKeys;
+
+        const weakList = $('res-weak-keys');
+        weakList.innerHTML = '';
+        const sessionWeak = Object.keys(state.sessionKeyMiss)
+          .map(k => ({ key: k, miss: state.sessionKeyMiss[k] }))
+          .sort((a, b) => b.miss - a.miss)
+          .slice(0, 8);
+
+        if (sessionWeak.length === 0) {
+          weakList.innerHTML = '<span class="ok-chip">ミスなしです</span>';
+          $('btn-drill-weak').classList.add('hidden');
+        } else {
+          sessionWeak.forEach(item => {
+            const chip = document.createElement('span');
+            chip.className = 'weak-chip';
+            chip.innerHTML = escapeHtml(item.key.toUpperCase()) + ' <span>' + item.miss + '回</span>';
+            weakList.appendChild(chip);
+          });
+          $('btn-drill-weak').classList.remove('hidden');
+        }
+
+        setMode('result');
+      }
+
+      function formatNow() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      /* =====================================================
+         9. 進捗・ヒートマップ画面描画
+         ===================================================== */
+
+      function renderProgressTab() {
+        Object.keys(hmKeyEls).forEach(k => {
+          const el = hmKeyEls[k];
+          const s = store.keyStats[k];
+          const total = s ? ((s.hit || 0) + (s.miss || 0)) : 0;
+          if (total === 0) {
+            el.style.background = '#edf0f4';
+            el.title = k.toUpperCase() + ': 未打鍵';
+          } else {
+            const acc = Math.round(((s.hit || 0) / total) * 100);
+            el.title = k.toUpperCase() + ': 正確率 ' + acc + '% (' + (s.hit || 0) + '/' + total + ')';
+            if (acc >= 95) {
+              el.style.background = '#d9f0e2';
+            } else if (acc >= 85) {
+              el.style.background = '#fcf0cf';
+            } else {
+              el.style.background = '#f8d2d2';
+            }
+          }
+        });
+
+        const weakWrap = $('global-weak-keys');
+        weakWrap.innerHTML = '';
+        const weak = getWeakKeys(store.keyStats, 10);
+        if (weak.length === 0) {
+          weakWrap.innerHTML = '<span style="font-size:0.84rem;color:var(--text-muted);">まだミス記録はありません。</span>';
+        } else {
+          weak.forEach(item => {
+            const chip = document.createElement('span');
+            chip.className = 'weak-chip';
+            const accPct = Math.round(item.acc * 100);
+            chip.innerHTML =
+              escapeHtml(item.key.toUpperCase()) +
+              ' <span>' + accPct + '% (' + item.miss + 'ミス)</span>';
+            weakWrap.appendChild(chip);
+          });
+        }
+
+        const tbody = $('history-tbody');
+        tbody.innerHTML = '';
+        if (store.history.length === 0) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td colspan="6" class="empty-state">まだ練習履歴がありません。</td>';
+          tbody.appendChild(tr);
+        } else {
+          store.history.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td>' + escapeHtml(row.date) + '</td>' +
+              '<td>' + escapeHtml(row.course) + '</td>' +
+              '<td class="num">' + row.count + '</td>' +
+              '<td class="num">' + row.acc + '%</td>' +
+              '<td class="num">' + row.cpm + '</td>' +
+              '<td class="num">' + row.miss + '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+      }
+
+      /* =====================================================
+         10. イベント登録・初期化
+         ===================================================== */
+
+      function init() {
+        buildKeyboard($('keyboard-live'), liveKeyEls, false);
+        buildKeyboard($('keyboard-heatmap'), hmKeyEls, true);
+        renderCourseGrid();
+
+        $('tab-practice').addEventListener('click', () => switchTab('practice'));
+        $('tab-progress').addEventListener('click', () => switchTab('progress'));
+
+        $('btn-start').addEventListener('click', () => startSession(state.selectedCourse));
+        $('btn-quit').addEventListener('click', () => setMode('setup'));
+        $('btn-retry').addEventListener('click', () => startSession(state.activeCourseId));
+        $('btn-drill-weak').addEventListener('click', () => startSession('weak'));
+        $('btn-back-setup').addEventListener('click', () => setMode('setup'));
+        $('btn-start-weak-from-tab').addEventListener('click', () => startSession('weak'));
+
+        $('live-romaji').addEventListener('change', e => {
+          state.showRomaji = e.target.checked;
+          $('opt-romaji').checked = state.showRomaji;
+          renderLivePrompt();
+        });
+        $('live-kb-mode').addEventListener('change', e => {
+          state.kbMode = e.target.value;
+          $('opt-kb-mode').value = state.kbMode;
+          applyKeyboardMode();
+        });
+        $('live-sound').addEventListener('change', e => {
+          state.soundEnabled = e.target.checked;
+          $('opt-sound').checked = state.soundEnabled;
+        });
+
+        $('btn-reset-data').addEventListener('click', () => $('reset-modal').classList.remove('hidden'));
+        $('btn-cancel-reset').addEventListener('click', () => $('reset-modal').classList.add('hidden'));
+        $('btn-confirm-reset').addEventListener('click', () => {
+          store = { keyStats: {}, history: [] };
+          saveStore();
+          $('reset-modal').classList.add('hidden');
+          renderProgressTab();
+        });
+
+        window.addEventListener('keydown', handleTypingKey);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
